@@ -22,7 +22,8 @@ if [ "${#pathspecs[@]}" -eq 0 ]; then
 fi
 
 merge_base="$(git merge-base "$base" "$head")"
-changed="$(git diff --name-only "$merge_base" "$head" -- "${pathspecs[@]}")"
+# --no-renames: a file moved out of a protected path must still count as changed there.
+changed="$(git diff --name-only --no-renames "$merge_base" "$head" -- "${pathspecs[@]}")"
 
 echo "Protected paths (from $list):"
 printf '  %s\n' "${pathspecs[@]#:(glob)}"
