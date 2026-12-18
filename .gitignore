@@ -91,6 +91,5 @@ server/_appdata
 server/_widgets
 
 .agents/
-AGENTS.md
 # Claude Code local settings
 .claude/

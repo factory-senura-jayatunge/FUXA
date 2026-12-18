@@ -1,0 +1,103 @@
+name: CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            server/package-lock.json
+            client/package-lock.json
+      - name: Server dependencies
+        working-directory: server
+        run: npm ci --no-audit --no-fund
+      - name: Server build (tsc)
+        working-directory: server
+        run: npx tsc
+      - name: Client dependencies
+        working-directory: client
+        run: npm ci --no-audit --no-fund
+      - name: Client production build
+        working-directory: client
+        run: npx ng build --configuration production --output-path "$RUNNER_TEMP/fuxa-client"
+
+  unit-tests:
+    name: unit-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            server/package-lock.json
+            client/package-lock.json
+      - name: Server dependencies
+        working-directory: server
+        run: npm ci --no-audit --no-fund
+      - name: Server tests (mocha)
+        working-directory: server
+        run: npm test
+      - name: Client dependencies
+        working-directory: client
+        run: npm ci --no-audit --no-fund
+      - name: Chromium for the SVG tests
+        working-directory: client
+        run: npx playwright install --with-deps chromium
+      - name: Client tests (node:test)
+        working-directory: client
+        run: ../.github/scripts/run-client-tests.sh
+
+  protected-paths:
+    name: protected-paths
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check that the PLC and database layers are untouched
+        env:
+          APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'protected-paths-approved') }}
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            base="origin/$BASE_REF"
+          elif [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
+            base="$BEFORE"
+          else
+            base="HEAD~1"
+          fi
+          if .github/scripts/check-protected-paths.sh "$base" HEAD; then
+            exit 0
+          fi
+          if [ "$APPROVED" = "true" ]; then
+            echo "::warning::Protected paths changed, allowed by the label protected-paths-approved."
+            exit 0
+          fi
+          echo "::error::This change touches protected paths (PLC or database layer). See AGENTS.md."
+          exit 1
