@@ -745,6 +745,36 @@ describe('Recipes API', () => {
             expect(runtime.recipeService.downloadRecipe.calledWith('r_test')).to.be.true;
         });
 
+        it('should log who started the download and from which page', async () => {
+            const info = sandbox.spy(runtime.logger, 'info');
+
+            const res = await postRequest(server, '/api/recipes/download', { id: 'r_test', source: 'changeover-page' });
+
+            expect(res.statusCode).to.equal(202);
+            const line = info.getCalls().map(c => c.args[0]).find(msg => msg.startsWith('recipe download started'));
+            expect(line).to.equal(`recipe download started: 'Test' (r_test) user=${currentUser.userId} source=changeover-page`);
+        });
+
+        it('should log an unknown source when none or an unsafe one is sent', async () => {
+            const info = sandbox.spy(runtime.logger, 'info');
+
+            await postRequest(server, '/api/recipes/download', { id: 'r_test' });
+            await postRequest(server, '/api/recipes/download', { id: 'r_test', source: 'page\nfake log line' });
+
+            const lines = info.getCalls().map(c => c.args[0]).filter(msg => msg.startsWith('recipe download started'));
+            expect(lines).to.have.length(2);
+            lines.forEach(line => expect(line).to.match(/ source=-$/));
+        });
+
+        it('should not log a start when the download is refused', async () => {
+            const info = sandbox.spy(runtime.logger, 'info');
+            runtime.recipeService.isRecipeRunning.returns(true);
+
+            await postRequest(server, '/api/recipes/download', { id: 'r_test', source: 'changeover-page' });
+
+            expect(info.getCalls().some(c => String(c.args[0]).startsWith('recipe download started'))).to.be.false;
+        });
+
         it('should return 400 for missing id', async () => {
             const res = await postRequest(server, '/api/recipes/download', {});
 

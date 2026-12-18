@@ -447,6 +447,7 @@ const SHELL_ROUTES = [
     '/home/:viewName',
     '/lab',
     '/editor',
+    '/changeover',
     '/device',
     '/plugins',
     '/rodevice',

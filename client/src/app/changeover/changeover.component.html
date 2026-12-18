@@ -1,0 +1,77 @@
+<div class="changeover">
+    <header class="changeover-header">
+        <h1>{{ 'changeover.title' | translate }}</h1>
+        <span class="changeover-type" *ngIf="selectedType">{{ selectedType.data?.name }}</span>
+    </header>
+
+    <div class="changeover-error" *ngIf="error" role="alert">
+        <mat-icon>error_outline</mat-icon>
+        <span>{{ error }}</span>
+    </div>
+
+    <div class="changeover-loading" *ngIf="loading">
+        <mat-spinner diameter="48"></mat-spinner>
+    </div>
+
+    <!-- Step 1: recipe type, only when the tablet isn't pinned to one -->
+    <section *ngIf="!loading && !selectedTypeId && showTypePicker" class="changeover-step">
+        <h2>{{ 'changeover.pick-type' | translate }}</h2>
+        <div class="changeover-tiles">
+            <button type="button" class="changeover-tile" *ngFor="let type of types" (click)="selectType(type.id)">
+                <span class="tile-name">{{ type.data?.name || type.id }}</span>
+                <span class="tile-description" *ngIf="type.data?.description">{{ type.data.description }}</span>
+            </button>
+        </div>
+    </section>
+
+    <div class="changeover-empty" *ngIf="!loading && !error && !types.length">
+        {{ 'changeover.no-types' | translate }}
+    </div>
+
+    <!-- Step 2: product variant -->
+    <section *ngIf="!loading && selectedTypeId && !selectedVariant" class="changeover-step">
+        <div class="changeover-step-title">
+            <button type="button" class="changeover-back" *ngIf="showTypePicker" (click)="onBackToTypes()">
+                <mat-icon>arrow_back</mat-icon>{{ 'changeover.back' | translate }}
+            </button>
+            <h2>{{ 'changeover.pick-variant' | translate }}</h2>
+        </div>
+        <div class="changeover-tiles">
+            <button type="button" class="changeover-tile" *ngFor="let variant of variants" (click)="selectVariant(variant)">
+                <span class="tile-name">{{ variant.data?.name || variant.id }}</span>
+                <span class="tile-description" *ngIf="variant.data?.description">{{ variant.data.description }}</span>
+            </button>
+        </div>
+        <div class="changeover-empty" *ngIf="!variants.length">{{ 'changeover.no-variants' | translate }}</div>
+    </section>
+
+    <!-- Step 3: values to send, then download -->
+    <section *ngIf="selectedVariant" class="changeover-step">
+        <div class="changeover-step-title">
+            <button type="button" class="changeover-back" [disabled]="running" (click)="onBackToVariants()">
+                <mat-icon>arrow_back</mat-icon>{{ 'changeover.back' | translate }}
+            </button>
+            <h2>{{ selectedVariant.data?.name || selectedVariant.id }}</h2>
+        </div>
+        <p class="changeover-hint">{{ 'changeover.values-hint' | translate: { count: entries.length } }}</p>
+        <table class="changeover-values">
+            <thead>
+                <tr>
+                    <th>{{ 'changeover.tag' | translate }}</th>
+                    <th>{{ 'changeover.value' | translate }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let entry of entries">
+                    <td>{{ entry.tagName || entry.tagId }}</td>
+                    <td class="value">{{ formatValue(entry) }}</td>
+                </tr>
+            </tbody>
+        </table>
+        <button type="button" mat-raised-button color="primary" class="changeover-download"
+                [disabled]="running || !entries.length" (click)="onDownload()">
+            <mat-icon>file_download</mat-icon>
+            {{ 'changeover.download' | translate }}
+        </button>
+    </section>
+</div>
