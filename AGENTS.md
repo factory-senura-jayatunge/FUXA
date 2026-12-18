@@ -7,7 +7,7 @@ This fork of [FUXA](https://github.com/frangoteam/FUXA) is a demo repository for
 | Path | What it is | Agents may change it? |
 |---|---|---|
 | `server/runtime/devices/` | **PLC / fieldbus connectors**: Modbus, Siemens S7, OPC UA, EtherNet/IP, Omron, MELSEC, Beckhoff ADS, BACnet, MQTT, ODBC, HTTP | **No, protected** |
-| `server/runtime/storage/` and the `*storage.js` SQLite stores (listed below) | **Database layer**: tag history (SQLite, InfluxDB, QuestDB, TDengine) and the project, user, alarm, recipe, API key and scheduler stores | **No, protected** |
+| `server/runtime/storage/` and the `*storage.js` SQLite stores (listed below) | **Database layer**: tag history (SQLite, InfluxDB, QuestDB, TDengine) and the project, user, alarm, recipe, API key, scheduler and notification stores | **No, protected** |
 | `server/runtime/recipes/recipe-service.js` | Recipe download and upload: writes a recipe's values to PLC tags, with progress and cancel (the changeover workflow) | Yes, but prefer using it as is |
 | `server/runtime/` (other) | Alarms, scripts, scheduler, notifications, users, project runtime | Yes |
 | `server/api/` | REST API (Express) used by the client | Yes |
@@ -22,7 +22,7 @@ The PLC layer and the database layer must not change. The list lives in `.github
 
 - `server/runtime/devices/**`
 - `server/runtime/storage/**`
-- `server/runtime/project/prjstorage.js`, `server/runtime/users/usrstorage.js`, `server/runtime/alarms/alarmstorage.js`, `server/runtime/recipes/recipe-storage.js`, `server/runtime/apikeys/apiKeysStorage.js`, `server/runtime/scheduler/scheduler-storage.js`
+- `server/runtime/project/prjstorage.js`, `server/runtime/users/usrstorage.js`, `server/runtime/alarms/alarmstorage.js`, `server/runtime/recipes/recipe-storage.js`, `server/runtime/apikeys/apiKeysStorage.js`, `server/runtime/scheduler/scheduler-storage.js`, `server/runtime/notificator/notifystorage.js`
 
 Rules:
 - Reach the PLC and the database only through the existing runtime services (for example `runtime.devices`, the recipe service and the alarm manager), never by editing or bypassing the files above.
