@@ -79,6 +79,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          # Commits and trees only (a few MB): the check needs file names, not contents.
+          filter: blob:none
       - name: Check that the PLC and database layers are untouched
         env:
           APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'protected-paths-approved') }}
