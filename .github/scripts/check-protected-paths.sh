@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Fails when the diff between BASE and HEAD touches a protected path.
-# Usage: check-protected-paths.sh [BASE_REF] [HEAD_REF]   (defaults: origin/main, HEAD)
+# Usage: check-protected-paths.sh [BASE_REF] [HEAD_REF]   (defaults: origin/master, HEAD)
 set -euo pipefail
 
 cd "$(git rev-parse --show-toplevel)"
 
-base="${1:-origin/main}"
+base="${1:-origin/master}"
 head="${2:-HEAD}"
 list=".github/protected-paths.txt"
 
