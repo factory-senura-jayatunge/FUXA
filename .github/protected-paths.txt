@@ -14,3 +14,4 @@ server/runtime/alarms/alarmstorage.js
 server/runtime/recipes/recipe-storage.js
 server/runtime/apikeys/apiKeysStorage.js
 server/runtime/scheduler/scheduler-storage.js
+server/runtime/notificator/notifystorage.js
