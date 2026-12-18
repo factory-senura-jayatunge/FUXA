@@ -1,0 +1,164 @@
+// Sized for line tablets (1024x768 and up): large type, touch targets of at least 48 px.
+.changeover {
+    box-sizing: border-box;
+    min-height: 100%;
+    padding: 16px 24px 32px;
+    font-size: 18px;
+    background-color: #f5f5f5;
+    color: #212121;
+    overflow: auto;
+}
+
+.changeover-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+
+    h1 {
+        margin: 0;
+        font-size: 30px;
+        font-weight: 500;
+    }
+
+    .changeover-type {
+        font-size: 22px;
+        color: #616161;
+    }
+}
+
+.changeover-step {
+    margin-top: 16px;
+
+    h2 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 500;
+    }
+}
+
+.changeover-step-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+// A plain button: FUXA's dark theme gives Material outlined buttons white text.
+.changeover-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 48px;
+    padding: 0 16px 0 10px;
+    border: 1px solid #9e9e9e;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #212121;
+    font-size: 18px;
+    cursor: pointer;
+
+    &[disabled] {
+        color: #9e9e9e;
+        cursor: default;
+    }
+}
+
+.changeover-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.changeover-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 96px;
+    padding: 16px 20px;
+    border: 2px solid #bdbdbd;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    &:active {
+        border-color: #1976d2;
+        background-color: #e3f2fd;
+    }
+
+    .tile-name {
+        font-size: 22px;
+        font-weight: 500;
+    }
+
+    .tile-description {
+        margin-top: 4px;
+        font-size: 16px;
+        color: #616161;
+    }
+}
+
+.changeover-hint {
+    margin: 0 0 8px;
+    color: #616161;
+}
+
+.changeover-values {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+
+    th, td {
+        padding: 12px 16px;
+        border-bottom: 1px solid #e0e0e0;
+        text-align: left;
+    }
+
+    th {
+        font-size: 16px;
+        font-weight: 500;
+        color: #616161;
+    }
+
+    td.value {
+        font-size: 22px;
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+.changeover-download {
+    width: 100%;
+    min-height: 64px;
+    margin-top: 24px;
+    font-size: 22px;
+
+    mat-icon {
+        margin-right: 8px;
+    }
+}
+
+.changeover-error {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: 4px;
+    background-color: #ffebee;
+    color: #b71c1c;
+}
+
+.changeover-loading {
+    display: flex;
+    justify-content: center;
+    padding: 48px 0;
+}
+
+.changeover-empty {
+    margin-top: 24px;
+    color: #616161;
+}

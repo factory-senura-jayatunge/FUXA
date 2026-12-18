@@ -13,6 +13,13 @@ remain outside this test.
 including zero, boolean and string values. It runs the shipped widget compiler
 and signal handler with controlled Angular and transport/DOM boundaries.
 
+`npm run test:changeover-page` checks the tablet changeover page: choosing the
+recipe type (or pinning it with `?type=`), choosing a variant, showing its
+values, starting exactly one download marked `source: changeover-page`, and
+Cancel in the progress dialog. It runs the shipped component with controlled
+Angular, dialog and recipe-service boundaries; rendering, the server and the PLC
+are outside this test.
+
 `npm run test:script-console` checks Run TEST output for client scripts, including
 asynchronous system-function results, concurrent runs and server compatibility.
 It executes the actual service and test-button handler with controlled tag

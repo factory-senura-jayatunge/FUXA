@@ -24,6 +24,7 @@ import { PluginsListComponent } from './plugins/plugins-list/plugins-list.compon
 import { ArMarkerListComponent } from './ar/ar-marker-list/ar-marker-list.component';
 import { ArViewComponent } from './ar/ar-view/ar-view.component';
 import { RecipeListComponent } from './recipes/recipe-list/recipe-list.component';
+import { ChangeoverComponent } from './changeover/changeover.component';
 
 const appRoutes: Routes = [
     { path: '', component: HomeComponent},//, canActivate: [AuthGuard] },
@@ -40,6 +41,7 @@ const appRoutes: Routes = [
     { path: 'notifications', component: NotificationListComponent, canActivate: [AuthGuard] },
     { path: 'scripts', component: ScriptListComponent, canActivate: [AuthGuard] },
     { path: 'recipes', component: RecipeListComponent, canActivate: [AuthGuard] },
+    { path: 'changeover', component: ChangeoverComponent, canActivate: [AuthGuard] },
     { path: 'reports', component: ReportListComponent, canActivate: [AuthGuard] },
     { path: 'language', component: LanguageTextListComponent, canActivate: [AuthGuard] },
     { path: 'logs', component: LogsViewComponent, canActivate: [AuthGuard] },

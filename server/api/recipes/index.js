@@ -293,6 +293,7 @@ module.exports = {
                         return;
                     }
 
+                    runtime.logger.info("recipe download started: '" + (data.name || id) + "' (" + id + ") user=" + (req.userId || '-') + " source=" + _logSource(req.body.source));
                     res.status(202).json({
                         result: "started",
                         recipeId: id,
@@ -781,6 +782,14 @@ function _isRecipeTypeVisible(recipeType, auth) {
     }
     const result = runtime.checkPermission(auth.permission, recipeType, false, true);
     return !!(result && result.show);
+}
+
+/**
+ * Client-supplied label for where a download was started (e.g. "changeover-page").
+ * Only short slugs reach the log so a client can't inject text into it.
+ */
+function _logSource(source) {
+    return (typeof source === 'string' && /^[a-z0-9-]{1,40}$/i.test(source)) ? source : '-';
 }
 
 function _getAuthContext(req) {

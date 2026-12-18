@@ -250,6 +250,7 @@ import { ArViewComponent } from './ar/ar-view/ar-view.component';
 import { RecipeListComponent } from './recipes/recipe-list/recipe-list.component';
 import { RecipeEditorComponent } from './recipes/recipe-editor/recipe-editor.component';
 import { RecipeProgressComponent } from './recipes/recipe-progress/recipe-progress.component';
+import { ChangeoverComponent } from './changeover/changeover.component';
 import { HtmlRecipeViewComponent, HtmlRecipeComponent } from './gauges/controls/html-recipe/html-recipe.component';
 import { HtmlRecipeNewDialogComponent } from './gauges/controls/html-recipe/html-recipe-new-dialog/html-recipe-new-dialog.component';
 import { RecipePropertyComponent } from './gauges/controls/html-recipe/recipe-property/recipe-property.component';
@@ -453,6 +454,7 @@ export const myCustomTooltipDefaults: MatTooltipDefaultOptions = {
         RecipeListComponent,
         RecipeEditorComponent,
         RecipeProgressComponent,
+        ChangeoverComponent,
         HtmlRecipeViewComponent,
         HtmlRecipeComponent,
         HtmlRecipeNewDialogComponent,
