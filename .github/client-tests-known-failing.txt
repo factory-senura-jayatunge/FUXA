@@ -1,6 +1,2 @@
 # Client test files that fail on master because of an open bug.
 # One path per line, relative to client/. Remove a line in the same pull request that fixes its bug.
-
-# A widget with two variables bound to the same tag updates only the first one
-# (HtmlImageComponent.processValue uses find instead of every match).
-test/widget-shared-tag-bindings.test.cjs
