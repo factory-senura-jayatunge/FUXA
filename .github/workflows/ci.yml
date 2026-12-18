@@ -21,7 +21,26 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      # Runner network drops have failed checkout; its own retries cover about 40 s,
+      # so try twice more after longer pauses.
+      - name: Checkout
+        id: checkout1
+        uses: actions/checkout@v4
+        continue-on-error: true
+      - name: Wait before retrying checkout
+        if: steps.checkout1.outcome == 'failure'
+        run: sleep 45
+      - name: Checkout (retry 1)
+        id: checkout2
+        if: steps.checkout1.outcome == 'failure'
+        uses: actions/checkout@v4
+        continue-on-error: true
+      - name: Wait before retrying checkout again
+        if: steps.checkout1.outcome == 'failure' && steps.checkout2.outcome == 'failure'
+        run: sleep 90
+      - name: Checkout (retry 2)
+        if: steps.checkout1.outcome == 'failure' && steps.checkout2.outcome == 'failure'
+        uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -47,7 +66,24 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        id: checkout1
+        uses: actions/checkout@v4
+        continue-on-error: true
+      - name: Wait before retrying checkout
+        if: steps.checkout1.outcome == 'failure'
+        run: sleep 45
+      - name: Checkout (retry 1)
+        id: checkout2
+        if: steps.checkout1.outcome == 'failure'
+        uses: actions/checkout@v4
+        continue-on-error: true
+      - name: Wait before retrying checkout again
+        if: steps.checkout1.outcome == 'failure' && steps.checkout2.outcome == 'failure'
+        run: sleep 90
+      - name: Checkout (retry 2)
+        if: steps.checkout1.outcome == 'failure' && steps.checkout2.outcome == 'failure'
+        uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -74,12 +110,35 @@ jobs:
   protected-paths:
     name: protected-paths
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      # Commits and trees only (a few MB): the check needs file names, not contents.
+      - name: Checkout
+        id: checkout1
+        uses: actions/checkout@v4
+        continue-on-error: true
         with:
           fetch-depth: 0
-          # Commits and trees only (a few MB): the check needs file names, not contents.
+          filter: blob:none
+      - name: Wait before retrying checkout
+        if: steps.checkout1.outcome == 'failure'
+        run: sleep 45
+      - name: Checkout (retry 1)
+        id: checkout2
+        if: steps.checkout1.outcome == 'failure'
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - name: Wait before retrying checkout again
+        if: steps.checkout1.outcome == 'failure' && steps.checkout2.outcome == 'failure'
+        run: sleep 90
+      - name: Checkout (retry 2)
+        if: steps.checkout1.outcome == 'failure' && steps.checkout2.outcome == 'failure'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
           filter: blob:none
       - name: Check that the PLC and database layers are untouched
         env:
