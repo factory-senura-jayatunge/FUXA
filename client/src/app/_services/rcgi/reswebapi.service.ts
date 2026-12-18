@@ -107,10 +107,11 @@ export class ResWebApiService implements ResourceStorageService {
         // return this.http.get<any>(this.endPointConfig + '/api/alarmsHistory', { headers: header, params: params });
     }
 
-    setAlarmAck(name: string): Observable<any> {
+    setAlarmAck(name: string, source?: string): Observable<any> {
         return new Observable((observer) => {
             let header = new HttpHeaders({ 'Content-Type': 'application/json' });
-            this.http.post<any>(this.endPointConfig + '/api/alarmack', { headers: header, params: name }).subscribe(result => {
+            const body = source ? { headers: header, params: name, source } : { headers: header, params: name };
+            this.http.post<any>(this.endPointConfig + '/api/alarmack', body).subscribe(result => {
                 observer.next(null);
             }, err => {
                 observer.error(err);

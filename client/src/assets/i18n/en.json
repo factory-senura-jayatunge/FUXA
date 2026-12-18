@@ -2190,6 +2190,15 @@
         "instance-name": "Instance {{index}}"
     },
 
+    "station-alarms": {
+        "all-stations": "All stations",
+        "active-count": "{{count}} alarms",
+        "no-alarms": "No active alarms",
+        "ack": "Acknowledge",
+        "confirm": "Tap again to confirm",
+        "ack-failed": "The acknowledgement did not go through. Try again.",
+        "load-failed": "Could not load alarms. Check the connection."
+    },
     "recipes": {
         "title": "Recipes",
         "new-recipe": "New",

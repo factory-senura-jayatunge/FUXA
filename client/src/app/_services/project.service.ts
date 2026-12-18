@@ -707,8 +707,8 @@ export class ProjectService {
         return this.storage.getAlarmsHistory(query);
     }
 
-    setAlarmAck(name: string): Observable<any> {
-        return this.storage.setAlarmAck(name);
+    setAlarmAck(name: string, source?: string): Observable<any> {
+        return this.storage.setAlarmAck(name, source);
     }
     //#endregion
 

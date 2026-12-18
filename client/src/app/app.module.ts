@@ -33,6 +33,7 @@ import { ChartConfigComponent } from './editor/chart-config/chart-config.compone
 import { GraphConfigComponent } from './editor/graph-config/graph-config.component';
 import { CardConfigComponent } from './editor/card-config/card-config.component';
 import { AlarmViewComponent } from './alarms/alarm-view/alarm-view.component';
+import { AlarmStationComponent } from './alarms/alarm-station/alarm-station.component';
 import { AlarmListComponent } from './alarms/alarm-list/alarm-list.component';
 import { AlarmImportDialogComponent } from './alarms/alarm-list/alarm-import-dialog/alarm-import-dialog.component';
 import { AlarmPropertyComponent } from './alarms/alarm-property/alarm-property.component';
@@ -369,6 +370,7 @@ export const myCustomTooltipDefaults: MatTooltipDefaultOptions = {
         AlarmListComponent,
         AlarmImportDialogComponent,
         AlarmViewComponent,
+        AlarmStationComponent,
         AlarmPropertyComponent,
         NotificationListComponent,
         NotificationPropertyComponent,

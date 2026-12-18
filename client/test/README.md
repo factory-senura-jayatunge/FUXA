@@ -18,6 +18,13 @@ asynchronous system-function results, concurrent runs and server compatibility.
 It executes the actual service and test-button handler with controlled tag
 transport and Angular decorators, without starting a browser or server.
 
+`npm run test:station-alarms` checks the tablet station alarm page: one
+station's alarms newest first, one-tap acknowledge marked `source: tablet-alarms`,
+the second tap for critical (high-high) alarms, and the confirm being dropped by
+a tap elsewhere or after 5 seconds. It runs the shipped component with
+controlled Angular, timer and HMI-service boundaries; rendering, the server and
+the alarm manager are outside this test.
+
 The SVG color tests use the real shipped SVG canvas and the application's
 `EditorComponent`, `GaugesManager`, `HtmlImageComponent`, `SvgUtils` and `Utils`
 methods in Chromium. Angular decorators and unrelated services/controls are
