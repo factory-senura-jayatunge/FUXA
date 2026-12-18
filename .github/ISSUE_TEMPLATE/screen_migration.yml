@@ -1,0 +1,28 @@
+name: Screen migration
+description: Move an operator screen to an HTML page for the line tablets.
+title: "[Screen] "
+labels: ["screen-migration"]
+body:
+  - type: textarea
+    id: today
+    attributes:
+      label: Today
+      description: Which screen, and how operators use it now.
+      placeholder: "Today: active alarms show in a dense desktop table."
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What the tablet page must let the operator do.
+      placeholder: "Goal: a large-type tablet page with one station's active alarms, newest first, and one-tap acknowledge."
+    validations:
+      required: true
+  - type: textarea
+    id: leave
+    attributes:
+      label: Leave as is
+      value: "Leave the PLC and database code as is."
+    validations:
+      required: true

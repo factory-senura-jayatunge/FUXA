@@ -12,6 +12,7 @@ permissions:
 
 jobs:
   build:
+    if: github.repository == 'frangoteam/FUXA'
     runs-on: ubuntu-latest
 
     steps:

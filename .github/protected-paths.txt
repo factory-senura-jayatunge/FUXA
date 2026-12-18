@@ -1,0 +1,16 @@
+# Protected paths: the PLC/fieldbus layer and the database layer.
+# A pull request that changes any file matching these patterns fails the
+# protected-paths check unless it carries the label "protected-paths-approved".
+# One git pathspec glob per line; blank lines and lines starting with # are ignored.
+
+# PLC / fieldbus connectors (Modbus, S7, OPC UA, EtherNet/IP, MELSEC, ADS, BACnet, MQTT, ODBC, ...)
+server/runtime/devices/**
+
+# Database layer: historian storage (SQLite, InfluxDB, QuestDB, TDengine) and the SQLite stores
+server/runtime/storage/**
+server/runtime/project/prjstorage.js
+server/runtime/users/usrstorage.js
+server/runtime/alarms/alarmstorage.js
+server/runtime/recipes/recipe-storage.js
+server/runtime/apikeys/apiKeysStorage.js
+server/runtime/scheduler/scheduler-storage.js

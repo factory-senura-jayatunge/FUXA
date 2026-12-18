@@ -1,0 +1,37 @@
+name: Plant request
+description: A process expert asks for a change on the line, in their own words.
+title: "[Plant request] "
+labels: ["plant-request"]
+body:
+  - type: markdown
+    attributes:
+      value: Write it the way you would say it at the line. No code needed.
+  - type: textarea
+    id: today
+    attributes:
+      label: Today
+      description: How it works now, and what goes wrong.
+      placeholder: "Today: the setter downloads a recipe without seeing which PLC values will change."
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should be different, and for whom.
+      placeholder: "Goal: before the download, show the current and the new value of each tag, changed rows highlighted."
+    validations:
+      required: true
+  - type: textarea
+    id: leave
+    attributes:
+      label: Leave as is
+      description: What must not change.
+      value: "Leave the PLC and database code as is."
+    validations:
+      required: true
+  - type: input
+    id: station
+    attributes:
+      label: Line and station
+      placeholder: "Line 2, press-fit station ST040"
