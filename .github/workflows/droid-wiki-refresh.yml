@@ -47,16 +47,10 @@ jobs:
       - name: Install Factory Droid
         run: curl -fsSL https://app.factory.ai/cli | sh
 
-      - name: Set the bot Git identity for the GitHub wiki sync
-        # The GitHub wiki sync clones the wiki repository and commits to it,
-        # and git refuses to commit without an author. --global reaches that
-        # clone; it lasts only for this job, which runs on a fresh runner.
-        run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "41898201+github-actions[bot]@users.noreply.github.com"
-
       - name: Generate wiki
-        run: droid exec --auto high "/wiki"
+        # Factory only: this job is read-only and has no credentials to push
+        # the GitHub wiki, so the wiki-publish job syncs the wiki tab.
+        run: droid exec --auto high "/wiki Upload to Factory only (--upload-to factory). Do not sync the GitHub wiki tab; a later CI job does that."
         env:
           FACTORY_API_KEY: ${{ secrets.FACTORY_API_KEY }}
 
@@ -97,6 +91,24 @@ jobs:
         with:
           name: droid-wiki
           path: droid-wiki
+
+      - name: Install Factory Droid
+        run: curl -fsSL https://app.factory.ai/cli | sh
+
+      - name: Sync the GitHub wiki tab
+        # No agent runs in this job, so it can hold write access. The sync
+        # clones FUXA.wiki.git, commits as the Actions bot and pushes with
+        # GITHUB_TOKEN; the credential helper reads the token from the
+        # environment, so it is never written to disk. The CLI needs
+        # FACTORY_API_KEY to read the organization's wiki settings.
+        env:
+          FACTORY_API_KEY: ${{ secrets.FACTORY_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898201+github-actions[bot]@users.noreply.github.com"
+          git config --global credential.https://github.com.helper '!f() { echo username=x-access-token; echo "password=$GITHUB_TOKEN"; }; f'
+          droid wiki-upload --repo-url "$(git remote get-url origin)" --wiki-dir ./droid-wiki --upload-to github
 
       - name: Open or update the wiki pull request
         id: wiki-pr
