@@ -22,6 +22,7 @@ const IoEventTypes = {
     ALARMS_STATUS: 'alarms-status',
     HOST_INTERFACES: 'host-interfaces',
     SCRIPT_CONSOLE: 'script-console',
+    SCRIPT_COMMAND: 'script-command',
     ALIVE: 'heartbeat',
     SCHEDULER_UPDATED: 'scheduler:updated',
     SCHEDULER_ACTIVE: 'scheduler:event-active',
