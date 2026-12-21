@@ -47,6 +47,14 @@ jobs:
       - name: Install Factory Droid
         run: curl -fsSL https://app.factory.ai/cli | sh
 
+      - name: Set the bot Git identity for the GitHub wiki sync
+        # The GitHub wiki sync clones the wiki repository and commits to it,
+        # and git refuses to commit without an author. --global reaches that
+        # clone; it lasts only for this job, which runs on a fresh runner.
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898201+github-actions[bot]@users.noreply.github.com"
+
       - name: Generate wiki
         run: droid exec --auto high "/wiki"
         env:
