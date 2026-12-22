@@ -92,6 +92,9 @@ module.exports = {
                 runtime.logger.error("api post alarms: Tocken Expired");
             } else {
                 runtime.alarmsMgr.setAlarmAck(req.body.params, req.userId, permission).then(function(data) {
+                    if (data) {
+                        runtime.logger.info("alarm ack: " + (req.body.params || 'all') + " user=" + (req.userId || '-') + " source=" + _logSource(req.body.source));
+                    }
                     res.end();
                 }).catch(function(err) {
                     if (err.code) {
@@ -130,4 +133,12 @@ module.exports = {
         });
         return alarmsApp;
     }
+}
+
+/**
+ * Client-supplied label for where an acknowledgement came from (e.g. "tablet-alarms").
+ * Only short slugs reach the log so a client can't inject text into it.
+ */
+function _logSource(source) {
+    return (typeof source === 'string' && /^[a-z0-9-]{1,40}$/i.test(source)) ? source : '-';
 }

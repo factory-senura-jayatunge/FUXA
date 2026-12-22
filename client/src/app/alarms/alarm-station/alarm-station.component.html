@@ -1,0 +1,36 @@
+<div class="station-alarms" (click)="onPageTap()">
+    <header class="station-alarms-header">
+        <h1>{{ station || ('station-alarms.all-stations' | translate) }}</h1>
+        <span class="station-alarms-count">{{ 'station-alarms.active-count' | translate: { count: alarms.length } }}</span>
+    </header>
+
+    <div class="station-alarms-error" *ngIf="error" role="alert">
+        <mat-icon>error_outline</mat-icon>
+        <span>{{ error }}</span>
+    </div>
+
+    <div class="station-alarms-empty" *ngIf="loaded && !alarms.length">
+        <mat-icon>check_circle</mat-icon>
+        <span>{{ 'station-alarms.no-alarms' | translate }}</span>
+    </div>
+
+    <ul class="station-alarms-list">
+        <li *ngFor="let alarm of alarms; trackBy: trackByName" class="alarm-row"
+            [class.critical]="alarm.critical" [style.borderLeftColor]="alarm.bkcolor">
+            <div class="alarm-main">
+                <div class="alarm-meta">
+                    <span class="alarm-priority">{{ alarm.priorityText }}</span>
+                    <span class="alarm-time">{{ alarm.ontime | date: 'HH:mm:ss' }}</span>
+                    <span class="alarm-status">{{ alarm.statusText }}</span>
+                </div>
+                <div class="alarm-text">{{ alarm.text }}</div>
+            </div>
+            <button *ngIf="alarm.toack" type="button" mat-raised-button class="alarm-ack"
+                    [class.confirm]="confirmName === alarm.name"
+                    [disabled]="pending.has(alarm.name)"
+                    (click)="onAck(alarm, $event)">
+                {{ (confirmName === alarm.name ? 'station-alarms.confirm' : 'station-alarms.ack') | translate }}
+            </button>
+        </li>
+    </ul>
+</div>

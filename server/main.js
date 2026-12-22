@@ -450,6 +450,7 @@ const SHELL_ROUTES = [
     '/device',
     '/plugins',
     '/rodevice',
+    '/station-alarms',
     '/users',
     '/view',
     '/ar'

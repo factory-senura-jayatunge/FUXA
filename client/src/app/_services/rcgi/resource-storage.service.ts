@@ -39,7 +39,7 @@ export abstract class ResourceStorageService {
 
     public abstract getAlarmsHistory(query: AlarmQuery): Observable<AlarmBaseType[]>;
 
-    public abstract setAlarmAck(name: string): Observable<any>;
+    public abstract setAlarmAck(name: string, source?: string): Observable<any>;
 
     public abstract checkServer(): Observable<any>;
 

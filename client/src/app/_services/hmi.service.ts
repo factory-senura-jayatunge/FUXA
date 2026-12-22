@@ -698,8 +698,8 @@ export class HmiService {
         return this.projectService.getAlarmsHistory(query);
     }
 
-    setAlarmAck(alarmName: string) {
-        return this.projectService.setAlarmAck(alarmName);
+    setAlarmAck(alarmName: string, source?: string) {
+        return this.projectService.setAlarmAck(alarmName, source);
     }
     //#endregion
 
