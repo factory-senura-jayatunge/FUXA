@@ -69,10 +69,10 @@ export class RecipeService {
         return this.http.delete<{ result: string; deleted: number }>(this.endPointConfig + '/api/recipes/instances?id=' + id);
     }
 
-    downloadRecipe(id: string): Observable<{ result: string; recipeId: string; totalEntries: number }> {
+    downloadRecipe(id: string, source?: string): Observable<{ result: string; recipeId: string; totalEntries: number }> {
         let header = new HttpHeaders({ 'Content-Type': 'application/json' });
         return this.http.post<{ result: string; recipeId: string; totalEntries: number }>(
-            this.endPointConfig + '/api/recipes/download', { id }, { headers: header });
+            this.endPointConfig + '/api/recipes/download', source ? { id, source } : { id }, { headers: header });
     }
 
     uploadRecipe(id: string): Observable<{ result: string; recipeId: string; totalEntries: number }> {

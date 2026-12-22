@@ -2219,6 +2219,21 @@
         "succeeded-count": "{{count}} succeeded",
         "failed-count": "{{count}} failed"
     },
+    "changeover": {
+        "title": "Changeover",
+        "pick-type": "Choose the machine or process",
+        "pick-variant": "Choose the next product variant",
+        "back": "Back",
+        "values-hint": "These {{count}} values will be sent to the PLC.",
+        "tag": "Tag",
+        "value": "Value",
+        "download": "Download to PLC",
+        "no-types": "No recipes are set up yet.",
+        "no-variants": "No product variants for this recipe yet.",
+        "type-not-found": "The recipe set for this tablet was not found.",
+        "load-failed": "Could not load recipes. Check the connection and try again.",
+        "download-failed": "The download could not start."
+    },
     "server": {
         "notification-login": "User \"{{user}}\" logged in (Login)",
         "notification-logout": "User \"{{user}}\" logged out (Logout)"
