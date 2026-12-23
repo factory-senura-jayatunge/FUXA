@@ -65,7 +65,7 @@ cd client && ../.github/scripts/run-client-tests.sh    # node:test over client/t
 
 - **build**: server `npm ci` and `tsc`, client `npm ci` and a production `ng build`.
 - **unit-tests**: server mocha, then the client tests (with Chromium).
-- **protected-paths**: fails a pull request that touches a protected path, unless it has the label `protected-paths-approved`.
+- **protected-paths**: fails a pull request that touches a protected path, unless it has the label `protected-paths-approved`. On a push to `master`, the label of the merged pull request counts.
 
 ## Intake: issues, specs and pull requests
 
