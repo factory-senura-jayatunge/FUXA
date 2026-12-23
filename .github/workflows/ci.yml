@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -146,6 +147,9 @@ jobs:
           EVENT: ${{ github.event_name }}
           BASE_REF: ${{ github.base_ref }}
           BEFORE: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
         run: |
           if [ "$EVENT" = "pull_request" ]; then
             base="origin/$BASE_REF"
@@ -156,6 +160,10 @@ jobs:
           fi
           if .github/scripts/check-protected-paths.sh "$base" HEAD; then
             exit 0
+          fi
+          # A push to master carries no labels; the approval is on the pull request it merged.
+          if [ "$EVENT" = "push" ]; then
+            APPROVED="$(gh api "repos/$REPO/commits/$SHA/pulls" --jq 'any(.[]; .merged_at != null and any(.labels[]; .name == "protected-paths-approved"))')"
           fi
           if [ "$APPROVED" = "true" ]; then
             echo "::warning::Protected paths changed, allowed by the label protected-paths-approved."
