@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-23T20:22:42Z",
-  "commitHash": "c90aeeabe3e82dbea0f621d44ad6e6a5dea7b143",
+  "generatedAt": "2026-12-24T20:59:02Z",
+  "commitHash": "644f68257600a1e418847b5c7b23993a0039bae5",
   "branch": "master",
   "pageCount": 53,
   "topLevelSections": [
@@ -75,9 +75,19 @@
     "maintainers.md"
   ],
   "videoOverview": {
-    "status": "failed",
-    "warnings": [
-      "No prior playable video to reuse (runs 1950265c, 4e4eb09a, 56e38b8d, 35618af3 have none); no local TTS engine (Kokoro or similar) is installed and cloud TTS is not approved, so narration cannot be rendered"
-    ]
+    "status": "ready",
+    "sizeBytes": 14268304,
+    "contentType": "video/mp4",
+    "generatedAt": "2026-12-24T20:58:40.000Z",
+    "durationSeconds": 460,
+    "captionTracks": [
+      {
+        "language": "en",
+        "label": "English",
+        "sizeBytes": 11384,
+        "contentType": "text/vtt"
+      }
+    ],
+    "warnings": []
   }
 }
