@@ -1,6 +1,6 @@
 # By the numbers
 
-Data collected on 2026-12-23 from branch master. These figures describe the size, activity and shape of the FUXA repository; they come from `git ls-files`, `wc -l` and `git log` and are meant as orientation, not as a quality score. See [Lore](lore.md) for the history behind the numbers and [Architecture](overview/architecture.md) for what the directories contain.
+Data collected on 2026-12-24 from branch master. These figures describe the size, activity and shape of the FUXA repository; they come from `git ls-files`, `wc -l` and `git log` and are meant as orientation, not as a quality score. See [Lore](lore.md) for the history behind the numbers and [Architecture](overview/architecture.md) for what the directories contain.
 
 ## Size
 
@@ -43,7 +43,7 @@ There are no Angular `*.spec.ts` files; client tests are `node --test` files in 
 
 ## Activity
 
-3,142 commits since the initial commit on 2019-03-09. The repository has no tags.
+3,143 commits since the initial commit on 2019-03-09. The repository has no tags.
 
 | Year | Commits |
 |---|---|
@@ -54,21 +54,21 @@ There are no Angular `*.spec.ts` files; client tests are `node --test` files in 
 | 2023 | 374 |
 | 2024 | 741 |
 | 2025 | 522 |
-| 2026 (to 2026-12-23) | 489 |
+| 2026 (to 2026-12-24) | 490 |
 
 ```mermaid
 xychart-beta
     title "Commits per month, last 12 months"
     x-axis ["2026-01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12*"]
     y-axis "Commits" 0 --> 120
-    bar [29, 47, 44, 25, 40, 17, 26, 9, 22, 107, 91, 32]
+    bar [29, 47, 44, 25, 40, 17, 26, 9, 22, 107, 91, 33]
 ```
 
-December 2026 (`12*`) is partial, up to 2026-12-23. October and November 2026 were the busiest months of the year, when recipes, SNMP, generic EtherNet/IP and the client test suite landed.
+December 2026 (`12*`) is partial, up to 2026-12-24. October and November 2026 were the busiest months of the year, when recipes, SNMP, generic EtherNet/IP and the client test suite landed.
 
 ### Churn hotspots, last 90 days
 
-240 commits in the last 90 days (build output in `client/dist/` and this wiki are left out of the tables). A file counts once per commit that touched it.
+241 commits in the last 90 days (build output in `client/dist/` and this wiki are left out of the tables). A file counts once per commit that touched it.
 
 | Directory | File changes |
 |---|---|
@@ -95,11 +95,11 @@ December 2026 (`12*`) is partial, up to 2026-12-23. October and November 2026 we
 | `server/runtime/devices/device.js` | 7 |
 | `server/api/recipes/index.js` | 6 |
 
-The build output in `client/dist/` was touched by 22 commits (123 file changes) in this window because production builds are committed (see [Fun facts](fun-facts.md)).
+The build output in `client/dist/` was touched by 23 commits (138 file changes) in this window because production builds are committed (see [Fun facts](fun-facts.md)).
 
 ### Bot-attributed commits
 
-77 of 3,142 commits (2.5%) are authored or co-authored by a bot account. 67 are authored by `dependabot[bot]`; 38 commits carry a `Co-authored-by: dependabot[bot]` trailer, and 9 commits carry a `factory-droid[bot]` trailer, some of them on commits already counted. No commits name `github-actions[bot]` or Copilot. This is a lower bound: commits made with a tool but without a bot author or trailer are not detectable from history.
+78 of 3,143 commits (2.5%) are authored or co-authored by a bot account. 67 are authored by `dependabot[bot]` and 1 by `github-actions[bot]`; 38 commits carry a `Co-authored-by: dependabot[bot]` trailer, and 9 commits carry a `factory-droid[bot]` trailer, some of them on commits already counted. No commits name Copilot. This is a lower bound: commits made with a tool but without a bot author or trailer are not detectable from history.
 
 ## Complexity
 
